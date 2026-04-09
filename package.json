@@ -1,0 +1,58 @@
+{
+  "name": "frink-language",
+  "displayName": "Frink Language",
+  "description": "Language support for the Frink programming language — syntax highlighting, snippets, and bracket matching for .frink files",
+  "version": "0.1.0",
+  "publisher": "sebver",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "frink",
+    "units",
+    "dimensional analysis",
+    "physical calculations",
+    "scientific computing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sebver/frinklang-vscode"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "frink",
+        "aliases": [
+          "Frink",
+          "frink"
+        ],
+        "extensions": [
+          ".frink"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/frink-icon.png",
+          "dark": "./icons/frink-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "frink",
+        "scopeName": "source.frink",
+        "path": "./syntaxes/frink.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "frink",
+        "path": "./snippets/frink.json"
+      }
+    ]
+  }
+}

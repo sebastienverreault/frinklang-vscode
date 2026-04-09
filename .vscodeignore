@@ -1,0 +1,7 @@
+.git/**
+.gitignore
+.vscode-test/**
+node_modules/**
+examples/**
+*.vsix
+.DS_Store

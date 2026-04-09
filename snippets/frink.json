@@ -1,0 +1,156 @@
+{
+  "Function Definition": {
+    "prefix": "func",
+    "body": [
+      "${1:name}[${2:args}] :=",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a Frink function"
+  },
+  "Function Definition (inline)": {
+    "prefix": "funci",
+    "body": "${1:name}[${2:args}] := ${0:expression}",
+    "description": "Define a single-line Frink function"
+  },
+  "If/Else": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}",
+      "{",
+      "\t$0",
+      "} else",
+      "{",
+      "\t",
+      "}"
+    ],
+    "description": "If/else block"
+  },
+  "If": {
+    "prefix": "iff",
+    "body": [
+      "if ${1:condition}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "If block"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} = ${2:1} to ${3:10}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "For loop with range"
+  },
+  "For Each": {
+    "prefix": "foreach",
+    "body": [
+      "for ${1:item} = ${2:array}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "For-each loop over array"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Do While Loop": {
+    "prefix": "dowhile",
+    "body": [
+      "do",
+      "{",
+      "\t$0",
+      "} while ${1:condition}"
+    ],
+    "description": "Do-while loop"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName}",
+      "{",
+      "\tvar ${2:field}",
+      "",
+      "\tnew[${3:args}] :=",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Class definition"
+  },
+  "Try/Finally": {
+    "prefix": "try",
+    "body": [
+      "try",
+      "{",
+      "\t$0",
+      "} finally",
+      "{",
+      "\t",
+      "}"
+    ],
+    "description": "Try/finally block"
+  },
+  "Try/Catch": {
+    "prefix": "trycatch",
+    "body": [
+      "try",
+      "{",
+      "\t$0",
+      "} catch ${1:e}",
+      "{",
+      "\t",
+      "}"
+    ],
+    "description": "Try/catch block"
+  },
+  "Print": {
+    "prefix": "println",
+    "body": "println[${0:\"$1\"}]",
+    "description": "Print with newline"
+  },
+  "Variable Declaration": {
+    "prefix": "var",
+    "body": "var ${1:name} = ${0:value}",
+    "description": "Variable declaration"
+  },
+  "Variable with Constraint": {
+    "prefix": "varis",
+    "body": "var ${1:name} is ${2:type} = ${0:value}",
+    "description": "Variable declaration with type constraint"
+  },
+  "Unit Conversion": {
+    "prefix": "conv",
+    "body": "${1:value} -> ${0:unit}",
+    "description": "Unit conversion"
+  },
+  "Multifor": {
+    "prefix": "multifor",
+    "body": [
+      "multifor [${1:a}, ${2:b}] = [${3:1 to 10}, ${4:1 to 10}]",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Multifor nested loop"
+  },
+  "Use": {
+    "prefix": "use",
+    "body": "use ${0:filename}",
+    "description": "Import a Frink file"
+  }
+}

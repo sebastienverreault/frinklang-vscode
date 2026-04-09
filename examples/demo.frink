@@ -1,0 +1,130 @@
+// Frink Language Demo
+// Showcases syntax highlighting features
+
+/*
+   Block comments can be nested
+   /* like this */
+   and continue
+*/
+
+// --- Variables and constraints ---
+var distance = 100 miles
+var speed is length/time = 60 miles/hour
+var name = "World"
+
+// --- Unit conversions ---
+println["Distance in km: " + (distance -> "km")]
+println["Speed in m/s: " + (speed -> "m/s")]
+
+// --- String interpolation ---
+println["Hello, $name!"]
+println["Half the distance is ${distance / 2 -> \"km\"}"]
+
+// --- Numbers ---
+var bigNum = 1_000_000
+var hex = 0x1A2F
+var binary = 0b10110
+var exact = 6.02214076ee23
+var sci = 1.5e-10
+var rational = 1/3
+
+// --- Date literals ---
+var birthday = #1990-06-15#
+var newYear = #2025-01-01 00:00:00#
+var elapsed = now[] - birthday
+println["Days alive: " + (elapsed -> "days")]
+
+// --- Functions ---
+circleArea[radius] := pi * radius^2
+
+sphereVolume[radius is length] :=
+{
+   return 4/3 * pi * radius^3
+}
+
+tip[amount, rate = 15 percent] := amount * rate
+
+// --- Control flow ---
+if distance > 50 miles
+{
+   println["That's far!"]
+} else
+{
+   println["That's close!"]
+}
+
+// Ternary
+result = distance > 100 km ? "metric far" : "metric close"
+
+// For loop
+for i = 1 to 10
+{
+   if i % 2 == 0
+      println["$i is even"]
+}
+
+// For-each
+fruits = ["apple", "banana", "cherry"]
+for fruit = fruits
+   println[fruit]
+
+// While
+var count = 0
+while count < 5
+{
+   count = count + 1
+}
+
+// Multifor
+multifor [x, y] = [1 to 3, 1 to 3]
+   println["$x, $y"]
+
+// --- Arrays and dictionaries ---
+primes = [2, 3, 5, 7, 11, 13]
+println["Third prime: " + primes@2]
+
+capitals = {"France" => "Paris", "Japan" => "Tokyo", "Peru" => "Lima"}
+println["Capital of Japan: " + capitals@"Japan"]
+
+// --- Classes ---
+class Planet
+{
+   var name
+   var mass
+   var radius
+
+   getName[] := name
+
+   surfaceGravity[] :=
+   {
+      return gravity * mass / radius^2
+   }
+}
+
+earth = new Planet
+earth.name = "Earth"
+
+// --- Regular expressions ---
+text = "The answer is 42"
+if text =~ /(\d+)/
+   println["Found a number!"]
+
+// --- Complex numbers ---
+z = 3 + 4i
+println["Magnitude: " + abs[z]]
+
+// --- Unit conformance ---
+if distance conforms length
+   println["It's a length!"]
+
+// --- Try/catch ---
+try
+{
+   result = 1/0
+} catch e
+{
+   println["Error: $e"]
+}
+
+// --- Use (import) ---
+// use myLibrary.frink
